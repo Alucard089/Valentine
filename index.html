@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 A Special Question For You 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Confetti container (for yes response) -->
+    <div class="confetti-container" id="confettiContainer"></div>
+    
+    <!-- Sad tears container (for no response) -->
+    <div class="tears-container" id="tearsContainer"></div>
+
+    <!-- Main content -->
+    <div class="container">
+        <!-- Main question card -->
+        <div class="card" id="questionCard">
+            <div class="glow"></div>
+            <div class="card-content">
+                <div class="heart-icon">💕</div>
+                <h1 class="title" id="questionTitle">Will you be my Valentine?</h1>
+                <p class="subtitle" id="questionSubtitle">I've been meaning to ask you something special...</p>
+                
+                <div class="buttons" id="buttonContainer">
+                    <button class="btn btn-yes" id="yesBtn" onclick="handleYes()">Yes! 💖</button>
+                    <button class="btn btn-no" id="noBtn" onclick="handleNo()">No 💔</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success card (hidden initially) -->
+        <div class="card success-card" id="successCard" style="display: none;">
+            <div class="glow success-glow"></div>
+            <div class="card-content">
+                <h1 class="title success-title">Yaaay! 🎉💕</h1>
+                <p class="success-text">You just made me the happiest person in the world!</p>
+                
+                <!-- Cuddling teddies animation -->
+                <div class="teddies-container">
+                    <div class="teddy teddy-left">🧸</div>
+                    <div class="heart-between">💕</div>
+                    <div class="teddy teddy-right">🧸</div>
+                </div>
+                
+                <p class="love-text">I love you! ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

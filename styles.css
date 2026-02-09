@@ -1,0 +1,518 @@
+/* ========================================
+   Valentine's Proposal - Styles
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a0a1a 0%, #2d1f3d 25%, #4a2c4a 50%, #6b3a5c 75%, #8b4367 100%);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Animated gradient background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 105, 180, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 20, 147, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(199, 21, 133, 0.1) 0%, transparent 70%);
+    animation: pulseBackground 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes pulseBackground {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ========================================
+   Floating Hearts Background
+   ======================================== */
+
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp 8s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   Main Container & Card
+   ======================================== */
+
+.container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card {
+    position: relative;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 50px 60px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.3),
+        inset 0 0 60px rgba(255, 105, 180, 0.1);
+    max-width: 500px;
+    animation: cardAppear 1s ease-out;
+}
+
+@keyframes cardAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.glow {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #ff69b4, #ff1493, #c71585, #ff69b4);
+    border-radius: 32px;
+    z-index: -1;
+    animation: glowPulse 3s ease-in-out infinite;
+    filter: blur(15px);
+    opacity: 0.7;
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.5; filter: blur(15px); }
+    50% { opacity: 0.8; filter: blur(20px); }
+}
+
+.card-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   Typography
+   ======================================== */
+
+.heart-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.15); }
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #fff;
+    margin-bottom: 15px;
+    text-shadow: 
+        0 0 20px rgba(255, 105, 180, 0.8),
+        0 0 40px rgba(255, 105, 180, 0.4);
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 35px;
+    font-weight: 300;
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    color: white;
+    box-shadow: 
+        0 10px 30px rgba(255, 105, 180, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.btn-yes:hover {
+    transform: scale(1.1);
+    box-shadow: 
+        0 15px 40px rgba(255, 105, 180, 0.6),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.btn-no {
+    background: linear-gradient(135deg, #4a4a6a, #3a3a5a);
+    color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease, font-size 0.5s ease, padding 0.5s ease;
+}
+
+.btn-no:hover {
+    background: linear-gradient(135deg, #5a5a7a, #4a4a6a);
+    transform: scale(1.05);
+}
+
+/* No button shrinking stages */
+.btn-no.stage-1 {
+    font-size: 1rem;
+    padding: 12px 32px;
+}
+
+.btn-no.stage-2 {
+    font-size: 0.85rem;
+    padding: 10px 25px;
+}
+
+.btn-no.stage-3 {
+    font-size: 0.7rem;
+    padding: 8px 18px;
+    opacity: 0.7;
+}
+
+.btn-no.hidden {
+    display: none;
+}
+
+/* ========================================
+   Success Card
+   ======================================== */
+
+.success-card {
+    background: linear-gradient(145deg, rgba(255, 182, 193, 0.2), rgba(255, 105, 180, 0.1));
+}
+
+.success-glow {
+    background: linear-gradient(45deg, #ffd700, #ff69b4, #ff1493, #ffd700);
+    animation: successGlow 2s ease-in-out infinite;
+}
+
+@keyframes successGlow {
+    0%, 100% { opacity: 0.6; filter: blur(20px); }
+    50% { opacity: 1; filter: blur(25px); }
+}
+
+.success-title {
+    font-size: 3.5rem;
+    animation: bounceIn 0.8s ease-out;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.success-text {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 30px;
+}
+
+/* ========================================
+   Teddies Animation
+   ======================================== */
+
+.teddies-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px 0;
+    position: relative;
+}
+
+.teddy {
+    font-size: 80px;
+    animation: teddyBounce 1s ease-in-out infinite;
+}
+
+.teddy-left {
+    animation: cuddleLeft 2s ease-in-out infinite;
+}
+
+.teddy-right {
+    animation: cuddleRight 2s ease-in-out infinite;
+    transform: scaleX(-1);
+}
+
+@keyframes cuddleLeft {
+    0%, 100% { transform: translateX(0) rotate(-5deg); }
+    50% { transform: translateX(10px) rotate(5deg); }
+}
+
+@keyframes cuddleRight {
+    0%, 100% { transform: scaleX(-1) translateX(0) rotate(5deg); }
+    50% { transform: scaleX(-1) translateX(-10px) rotate(-5deg); }
+}
+
+.heart-between {
+    font-size: 40px;
+    animation: heartPop 0.5s ease-out infinite;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes heartPop {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.8; }
+}
+
+.love-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #ff69b4;
+    text-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+    animation: loveTextGlow 2s ease-in-out infinite;
+}
+
+@keyframes loveTextGlow {
+    0%, 100% { text-shadow: 0 0 20px rgba(255, 105, 180, 0.8); }
+    50% { text-shadow: 0 0 40px rgba(255, 105, 180, 1), 0 0 60px rgba(255, 20, 147, 0.8); }
+}
+
+/* ========================================
+   Confetti Animation
+   ======================================== */
+
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   Tears/Sad Animation
+   ======================================== */
+
+.tears-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+}
+
+.tear {
+    position: absolute;
+    font-size: 30px;
+    animation: tearFall 2s linear forwards;
+}
+
+@keyframes tearFall {
+    0% {
+        transform: translateY(-50px);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+.sad-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 30%, rgba(100, 100, 150, 0.3) 100%);
+    animation: sadPulse 1s ease-out forwards;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes sadPulse {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Card shake on no */
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px) rotate(-2deg); }
+    40% { transform: translateX(10px) rotate(2deg); }
+    60% { transform: translateX(-10px) rotate(-2deg); }
+    80% { transform: translateX(10px) rotate(2deg); }
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+@media (max-width: 600px) {
+    .card {
+        padding: 35px 30px;
+        margin: 15px;
+    }
+
+    .title {
+        font-size: 2.2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+
+    .teddy {
+        font-size: 60px;
+    }
+
+    .heart-icon {
+        font-size: 45px;
+    }
+}
+
+/* ========================================
+   Sparkle Effect
+   ======================================== */
+
+.sparkle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+    animation: sparkle 1s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes sparkle {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
